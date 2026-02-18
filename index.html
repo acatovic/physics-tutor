@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pressure Lab for Grade 7</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg-shape bg-shape-a"></div>
+  <div class="bg-shape bg-shape-b"></div>
+  <main class="app-shell">
+    <header class="hero panel">
+      <p class="eyebrow">Physics Unit: Pressure</p>
+      <h1>Pressure Lab</h1>
+      <p class="hero-copy">
+        Explore how force and area change pressure. Switch scenarios, compare calculations, then do the lightning quiz.
+      </p>
+    </header>
+
+    <section class="lesson-grid">
+      <div class="left-column">
+        <article class="panel concept-card fade-step">
+          <h2>Key Idea</h2>
+          <p>
+            Pressure tells us how concentrated a force is. The same force can create very different pressures depending on area.
+          </p>
+          <div class="formula">p = F / A</div>
+          <ul>
+            <li><strong>F</strong> = force in newtons (N)</li>
+            <li><strong>A</strong> = area in square meters (m^2)</li>
+            <li><strong>p</strong> = pressure in pascals (Pa) or kilopascals (kPa)</li>
+          </ul>
+          <p class="micro-note">
+            Big area -> lower pressure. Small area -> higher pressure.
+          </p>
+        </article>
+
+        <article class="panel controls-card fade-step">
+          <h2>Choose Jane's Situation</h2>
+          <p class="controls-note">
+            Jane's weight force stays the same in all cases: <strong>620 N</strong>. Only area changes.
+          </p>
+          <div class="preset-grid">
+            <button class="preset-btn active" data-scenario="walking">Jane standing/walking</button>
+            <button class="preset-btn" data-scenario="snowshoes">Jane with snowshoes</button>
+            <button class="preset-btn" data-scenario="lying">Jane lying down</button>
+          </div>
+
+          <div class="readout">
+            <p id="calc-force"></p>
+            <p id="calc-area"></p>
+            <p id="calc-equation"></p>
+            <p id="pressure-readout"></p>
+            <p id="pressure-message"></p>
+          </div>
+        </article>
+      </div>
+
+      <article class="panel canvas-panel fade-step">
+        <h2>Pressure Simulator</h2>
+        <div id="pixi-host" aria-label="Pressure simulator canvas"></div>
+        <p id="scene-caption" class="scene-caption"></p>
+      </article>
+    </section>
+
+    <section class="panel quiz-panel fade-step">
+      <h2>Lightning Quiz</h2>
+      <p>One question at a time. As soon as you choose, you get instant feedback.</p>
+      <div class="quiz-progress">
+        <p id="quiz-progress-text"></p>
+        <div class="quiz-meter">
+          <div id="quiz-meter-fill"></div>
+        </div>
+      </div>
+      <div id="quiz-card" class="quiz-card"></div>
+      <div id="quiz-feedback" class="quiz-feedback" aria-live="polite"></div>
+      <button id="quiz-next" class="next-btn quiz-next" type="button">Next Question</button>
+      <div id="quiz-result" class="quiz-result" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
